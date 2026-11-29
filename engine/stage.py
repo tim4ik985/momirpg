@@ -1,5 +1,7 @@
 from objects.wall import Wall
 from objects.entity import Entity
+from objects.enemy import Enemy
+from random import randrange
 
 class Stage:
     def __init__(self, width, height):
@@ -22,9 +24,8 @@ class Stage:
         if isinstance(entity, Entity) and entity not in self.entities:
             self.entities.append(entity)
 
-    def add_wall(self, wall):
-        if wall not in self.walls and isinstance(wall, Wall):
-            self.walls.append(wall)
+    def add_wall(self, x, y, color='eeeeee'):
+        self.walls.append(Wall(x, y, color))
 
     def remove_entity(self, entity):
         if entity in self.entities:
@@ -53,3 +54,22 @@ class Stage:
             if entity.x == x and entity.y == y:
                 return entity
         return None
+
+    def spawn(self, type, x=None, y=None):
+        if x is None and y is None:
+            while True:
+                x = randrange(self.width - 2) + 1
+                y = randrange(self.height - 2) + 1
+                if self.get_object_at(x, y) is None:
+                    break
+        if type.lower() == 'goblin':
+            self.add_entity(Enemy(self, x, y, 50, 5, name='Goblin', char='G', color='11ff11'))
+        elif type.lower() == 'skeleton':
+            self.add_entity(Enemy(self, x, y, 30, 10, name='Skeleton', char='S', color='999999'))
+        def tick(self, tick_num):
+            for entity in self.entities:
+                entity.tick(tick_num)
+
+    def tick(self, tick_num):
+        for entity in self.entities:
+            entity.tick(tick_num)

@@ -2,7 +2,7 @@ from objects.base import Base
 from objects.wall import Wall
 
 class Entity(Base):
-    def __init__(self, stage, x, y, max_hp, lvl, inv=None, name="UnknownEntity", char="?"):
+    def __init__(self, stage, x, y, max_hp, lvl, inv=None, name="UnknownEntity", char="?", color='ffffff', collisions=Wall, tickrate=1):
         super().__init__(x, y, char)
         self.stage = stage
         self.max_hp = max_hp
@@ -10,14 +10,15 @@ class Entity(Base):
         self.lvl = lvl
         self.name = name
         self.inv = inv if inv is not None else []
+        self.color = color
+        self.collisions = collisions
+        self.tickrate = tickrate
 
     def move(self, dx=0, dy=0):
-        self.x += dx
-        if isinstance(self.stage.check_collision(self.x, self.y), Wall):
-            self.x -= dx
-        self.y += dy
-        if isinstance(self.stage.check_collision(self.x, self.y), Wall):
-            self.y -= dy
+        if not isinstance(self.stage.check_collision(self.x + dx, self.y), self.collisions):
+            self.x += dx
+        if not isinstance(self.stage.check_collision(self.x, self.y + dy), self.collisions):
+            self.y += dy
 
     def take_damage(self, amount):
         self.hp -= amount
