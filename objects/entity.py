@@ -12,13 +12,15 @@ class Entity(Base):
 
     def move(self, dx=0, dy=0):
         self.x += dx
-        self.y += dy
-        if self.stage.check_collision(self.x, self.y):
+        if self.__check_collision() == 'w':
             self.x -= dx
+            
+        self.y += dy
+        if self.__check_collision() == 'w':
             self.y -= dy
 
-    def check_collision(self, x, y):
-        return self.stage.check_collision(x, y)
+    def __check_collision(self):
+        return self.stage.check_collision(self.x, self.y)
 
     def take_damage(self, amount):
         self.hp -= amount

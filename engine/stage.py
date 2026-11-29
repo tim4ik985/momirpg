@@ -36,7 +36,10 @@ class Stage:
             return True
         for wall in self.walls:
             if wall.x == x and wall.y == y:
-                return True
+                return wall
+        for entity in self.entities:
+            if entity.x == x and entity.y == y:
+                return entity
         return False
 
     def get_object_at(self, x, y):

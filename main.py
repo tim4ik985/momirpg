@@ -10,7 +10,7 @@ import time
 
 def main():
     # Create a stage
-    stage = Stage(20, 10)
+    stage = Stage(20, 20)
 
     # Add walls to the stage
     wall1 = Wall(5, 5)
@@ -34,7 +34,7 @@ def main():
 
         renderer.print_stage(stage)
 
-        time.sleep(0.3)
+        time.sleep(0.1)
 
 if __name__ == "__main__":
     main()

@@ -11,9 +11,12 @@ class Renderer:
             for x in range(stage.width):
                 obj = stage.get_object_at(x, y)
                 if obj:
-                    row.append(obj.char)
+                    if obj.char == '#':
+                        row.append('##')
+                    else:
+                        row.append(obj.char+' ')
                 else:
-                    row.append(' ')
+                    row.append('  ')
             self.screen.append(row)
 
     def print_stage(self, stage):
