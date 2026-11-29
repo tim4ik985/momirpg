@@ -1,4 +1,5 @@
 from objects.base import Base
+from objects.wall import Wall
 
 class Entity(Base):
     def __init__(self, stage, x, y, max_hp, lvl, inv=None, name="UnknownEntity", char="?"):
@@ -12,15 +13,11 @@ class Entity(Base):
 
     def move(self, dx=0, dy=0):
         self.x += dx
-        if self.__check_collision() == 'w':
+        if self.stage.check_collision(self.x, self.y) is Wall:
             self.x -= dx
-            
         self.y += dy
-        if self.__check_collision() == 'w':
+        if self.stage.check_collision(self.x, self.y) is Wall:
             self.y -= dy
-
-    def __check_collision(self):
-        return self.stage.check_collision(self.x, self.y)
 
     def take_damage(self, amount):
         self.hp -= amount
@@ -34,3 +31,6 @@ class Entity(Base):
 
     def is_alive(self):
         return self.hp > 0
+
+    def __str__(self):
+        return f'{self.name} at x{self.x} y{self.y}: (id:{self.id}, hp:{self.hp}/{self.max_hp}, lvl:{self.lvl}. inv:{self.inv})'

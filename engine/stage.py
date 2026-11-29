@@ -1,4 +1,5 @@
 from objects.wall import Wall
+from objects.entity import Entity
 
 class Stage:
     def __init__(self, width, height):
@@ -18,10 +19,12 @@ class Stage:
         return walls
 
     def add_entity(self, entity):
-        self.entities.append(entity)
+        if entity not in self.entities and isinstance(entity, Entity) and entity not in self.entities:
+            self.entities.append(entity)
 
     def add_wall(self, wall):
-        self.walls.append(wall)
+        if wall not in self.walls and isinstance(wall, Wall):
+            self.walls.append(wall)
 
     def remove_entity(self, entity):
         if entity in self.entities:

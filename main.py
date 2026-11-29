@@ -5,14 +5,12 @@ from objects.wall import Wall
 from engine.stage import Stage
 from render.renderer import Renderer
 
-import random
-import time
+from random import choice
+from time import sleep
 
 def main():
-    # Create a stage
-    stage = Stage(20, 20)
+    stage = Stage(60, 20)
 
-    # Add walls to the stage
     wall1 = Wall(5, 5)
     wall2 = Wall(3, 8)
     stage.add_wall(wall1)
@@ -27,14 +25,15 @@ def main():
 
     while True:
 
-        dx = random.choice([-1, 0, 1])
-        dy = random.choice([-1, 0, 1])
+        dx = choice([-1, 0, 1])
+        dy = choice([-1, 0, 1])
         enemy.move(dx, dy)
         player.tick()
 
         renderer.print_stage(stage)
+        print(player)
 
-        time.sleep(0.1)
+        sleep(0.1)
 
 if __name__ == "__main__":
     main()
