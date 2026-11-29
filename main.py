@@ -5,7 +5,7 @@ from objects.wall import Wall
 from engine.stage import Stage
 from render.renderer import Renderer
 
-# from random import choice
+import random as rd
 from time import sleep
 
 from os import system

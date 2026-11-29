@@ -36,8 +36,6 @@ class Stage:
             self.walls.remove(wall)
 
     def check_collision(self, x, y):
-        if x < 0 or x >= self.width or y < 0 or y >= self.height:
-            return True
         for wall in self.walls:
             if wall.x == x and wall.y == y:
                 return wall
@@ -56,19 +54,18 @@ class Stage:
         return None
 
     def spawn(self, type, x=None, y=None):
-        if x is None and y is None:
-            while True:
-                x = randrange(self.width - 2) + 1
-                y = randrange(self.height - 2) + 1
-                if self.get_object_at(x, y) is None:
-                    break
+        def spawn(self, type, x=None, y=None):
+            if x is None or y is None:
+                while True:
+                    spawn_x = x if x is not None else randrange(1, self.width - 1)
+                    spawn_y = y if y is not None else randrange(1, self.height - 1)
+                    if self.get_object_at(spawn_x, spawn_y) is None:
+                        x, y = spawn_x, spawn_y
+                        break
         if type.lower() == 'goblin':
             self.add_entity(Enemy(self, x, y, 50, 5, name='Goblin', char='G', color='11ff11'))
         elif type.lower() == 'skeleton':
             self.add_entity(Enemy(self, x, y, 30, 10, name='Skeleton', char='S', color='999999'))
-        def tick(self, tick_num):
-            for entity in self.entities:
-                entity.tick(tick_num)
 
     def tick(self, tick_num):
         for entity in self.entities:
