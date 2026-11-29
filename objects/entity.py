@@ -13,10 +13,10 @@ class Entity(Base):
 
     def move(self, dx=0, dy=0):
         self.x += dx
-        if self.stage.check_collision(self.x, self.y) is Wall:
+        if isinstance(self.stage.check_collision(self.x, self.y), Wall):
             self.x -= dx
         self.y += dy
-        if self.stage.check_collision(self.x, self.y) is Wall:
+        if isinstance(self.stage.check_collision(self.x, self.y), Wall):
             self.y -= dy
 
     def take_damage(self, amount):
@@ -33,4 +33,4 @@ class Entity(Base):
         return self.hp > 0
 
     def __str__(self):
-        return f'{self.name} at x{self.x} y{self.y}: (id:{self.id}, hp:{self.hp}/{self.max_hp}, lvl:{self.lvl}. inv:{self.inv})'
+        return f'{self.name} at x{self.x} y{self.y}: (hp:{self.hp}/{self.max_hp}, lvl:{self.lvl}. inv:{self.inv})'

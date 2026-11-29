@@ -8,6 +8,9 @@ from render.renderer import Renderer
 from random import choice
 from time import sleep
 
+from os import system
+system('cls')
+
 def main():
     stage = Stage(60, 20)
 
@@ -31,7 +34,6 @@ def main():
         player.tick()
 
         renderer.print_stage(stage)
-        print(player)
 
         sleep(0.1)
 

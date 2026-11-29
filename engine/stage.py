@@ -11,15 +11,15 @@ class Stage:
     def __generate_walls(self):
         walls = []
         for x in range(self.width):
-            walls.append(Wall(x, 0))  # Top wall
-            walls.append(Wall(x, self.height - 1))  # Bottom wall
+            walls.append(Wall(x, 0))
+            walls.append(Wall(x, self.height - 1))
         for y in range(self.height):
-            walls.append(Wall(0, y))  # Left wall
-            walls.append(Wall(self.width - 1, y))  # Right wall
+            walls.append(Wall(0, y))
+            walls.append(Wall(self.width - 1, y))
         return walls
 
     def add_entity(self, entity):
-        if entity not in self.entities and isinstance(entity, Entity) and entity not in self.entities:
+        if isinstance(entity, Entity) and entity not in self.entities:
             self.entities.append(entity)
 
     def add_wall(self, wall):
