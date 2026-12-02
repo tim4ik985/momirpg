@@ -17,18 +17,22 @@ class Entity(Base):
         self.collisions:list = collisions if collisions is not None else (Wall,)
         self.tickrate:int = tickrate if tickrate > 0 else 1
         self.xp_to_lvl_up:int = xp_to_lvl_up if xp_to_lvl_up > 0 else 100
-        if xp < xp_to_lvl_up:
+        if xp < self.xp_to_lvl_up:
             self.xp:int = xp 
         else:
-            self.xp:int = xp % xp_to_lvl_up
-            self.lvl += xp // xp_to_lvl_up
+            self.xp:int = xp % self.xp_to_lvl_up
+            self.lvl += xp // self.xp_to_lvl_up
         self.can_revive:bool = can_revive
+        self.fl_x = x
+        self.fl_y = y
 
-    def move(self, dx=0, dy=0):
+    def move(self, dx:float=0, dy:float=0):
         if not isinstance(self.stage.check_collision(self.x + dx, self.y), self.collisions):
-            self.x += dx
+            self.fl_x += dx
         if not isinstance(self.stage.check_collision(self.x, self.y + dy), self.collisions):
-            self.y += dy
+            self.fl_y += dy
+        self.x = round(self.fl_x)
+        self.y = round(self.fl_y)
 
     def take_damage(self, amount):
         if self.is_alive():

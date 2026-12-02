@@ -5,9 +5,10 @@ from render.renderer import Renderer
 
 from time import sleep
 from os import system
-system('cls')
 
 def main():
+    system('cls')
+
     stage = Stage(60, 20)
     renderer = Renderer()
 
@@ -18,6 +19,8 @@ def main():
 
     for _ in range(30):
         stage.spawn('Goblin')
+    for _ in range(30):
+        stage.spawn('Skeleton')
 
     tick = 0
     while True:

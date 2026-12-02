@@ -1,5 +1,6 @@
 from objects.wall import Wall
 from objects.entity import Entity
+from objects.player import Player
 from objects.enemy import Enemy
 from random import randrange
 
@@ -53,8 +54,11 @@ class Stage:
                 return entity
         return None
 
+    def get_players(self):
+        return [entity for entity in self.entities if isinstance(entity, Player)]
+
     def spawn(self, type, x=None, y=None):
-        if self.width * self.height == len(self.entities):
+        if self.width * self.height == len(self.entities) + len(self.walls) - 4:
             return None
         if self.get_object_at(x, y) is not None:
             return None
@@ -66,10 +70,13 @@ class Stage:
                     x, y = spawn_x, spawn_y
                     break
         if type.lower() == 'goblin':
-            self.add_entity(Enemy(self, x, y, 50, 5, name='Goblin', char='G', color='11ff11'))
+            self.add_entity(Enemy(self, x, y, 50, 5, name='Goblin', char='G', color='11ff11', enemy_type='AggressiveEnemy', vision_range=20))
         elif type.lower() == 'skeleton':
-            self.add_entity(Enemy(self, x, y, 30, 10, name='Skeleton', char='S', color='999999'))
+            self.add_entity(Enemy(self, x, y, 30, 10, name='Skeleton', char='S', color='999999', enemy_type='DefaultEnemy'))
 
     def tick(self, tick_num):
         for entity in self.entities:
-            entity.tick(tick_num)
+            if isinstance(entity, Enemy):
+                entity.tick(tick_num, self)
+            else:
+                entity.tick(tick_num)
