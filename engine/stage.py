@@ -54,14 +54,17 @@ class Stage:
         return None
 
     def spawn(self, type, x=None, y=None):
-        def spawn(self, type, x=None, y=None):
-            if x is None or y is None:
-                while True:
-                    spawn_x = x if x is not None else randrange(1, self.width - 1)
-                    spawn_y = y if y is not None else randrange(1, self.height - 1)
-                    if self.get_object_at(spawn_x, spawn_y) is None:
-                        x, y = spawn_x, spawn_y
-                        break
+        if self.width * self.height == len(self.entities):
+            return None
+        if self.get_object_at(x, y) is not None:
+            return None
+        elif x is None or y is None:
+            while True:
+                spawn_x = x if x is not None else randrange(1, self.width - 1)
+                spawn_y = y if y is not None else randrange(1, self.height - 1)
+                if self.get_object_at(spawn_x, spawn_y) is None:
+                    x, y = spawn_x, spawn_y
+                    break
         if type.lower() == 'goblin':
             self.add_entity(Enemy(self, x, y, 50, 5, name='Goblin', char='G', color='11ff11'))
         elif type.lower() == 'skeleton':

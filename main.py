@@ -1,13 +1,9 @@
-from objects.entity import Entity
-from objects.enemy import Enemy
 from objects.player import Player
 from objects.wall import Wall
 from engine.stage import Stage
 from render.renderer import Renderer
 
-import random as rd
 from time import sleep
-
 from os import system
 system('cls')
 

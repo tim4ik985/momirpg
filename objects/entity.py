@@ -1,6 +1,5 @@
 from objects.base import Base
 from objects.wall import Wall
-from engine.stage import Stage
 from items.inventory import Inventory
 
 class Entity(Base):
@@ -8,17 +7,21 @@ class Entity(Base):
                  inv_items=None, inv_capacity=10, name="UnknownEntity", char="?", color='ffffff',
                  collisions=None, tickrate=1, can_revive=False):
         super().__init__(x, y, char)
-        self.stage:Stage = stage
+        self.stage = stage
         self.max_hp:int = max_hp
         self.hp:int = self.max_hp
         self.lvl:int = lvl
         self.name:str = name
         self.inv:Inventory = Inventory(items=inv_items, capacity=inv_capacity)
         self.color:str = color
-        self.collisions:list = collisions if collisions is not None else [Wall]
-        self.tickrate:int = tickrate
-        self.xp:int = xp
-        self.xp_to_lvl_up:int = xp_to_lvl_up
+        self.collisions:list = collisions if collisions is not None else (Wall,)
+        self.tickrate:int = tickrate if tickrate > 0 else 1
+        self.xp_to_lvl_up:int = xp_to_lvl_up if xp_to_lvl_up > 0 else 100
+        if xp < xp_to_lvl_up:
+            self.xp:int = xp 
+        else:
+            self.xp:int = xp % xp_to_lvl_up
+            self.lvl += xp // xp_to_lvl_up
         self.can_revive:bool = can_revive
 
     def move(self, dx=0, dy=0):

@@ -3,8 +3,13 @@ from objects.entity import Entity
 from objects.wall import Wall
 
 class Player(Entity):
-    def __init__(self, stage, x, y, max_hp=100, lvl=1, inv=None, name="Player", char="@/", color="#55ff55", collisions=Wall, tickrate=1):
-        super().__init__(stage, x, y, max_hp, lvl, inv, name, char, color, collisions, tickrate)
+    def __init__(self, stage, x, y, max_hp=100, lvl=1, inv_items=None, inv_capacity=10,
+                 name="Player", char="@/", color="#55ff55",
+                 collisions=None, tickrate=1):
+        super().__init__(stage=stage, x=x, y=y, max_hp=max_hp, lvl=lvl,
+                         inv_items=inv_items, inv_capacity=inv_capacity, name=name,char=char, color=color, 
+                         collisions=collisions if collisions is not None else (Wall,),
+                         tickrate=tickrate)
 
     def tick(self, tick_num):
         if tick_num % self.tickrate == 0:
