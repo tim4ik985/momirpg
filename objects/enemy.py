@@ -13,7 +13,7 @@ class Enemy(Entity):
                          tickrate=tickrate)
         self.enemy_type = enemy_type
         self.vision_range = vision_range
-        self.enemy_behavior = EnemyBehavior(self, self.enemy_type)
+        self.enemy_behavior = EnemyBehavior(self)
 
     def tick(self, tick_num, stage):
         self.enemy_behavior.tick(tick_num, stage)

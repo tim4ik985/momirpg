@@ -1,17 +1,16 @@
 from random import choice
 
 class EnemyBehavior:
-    def __init__(self, enemy, enemy_type):
+    def __init__(self, enemy):
         self.enemy = enemy
-        self.enemy_type = enemy_type
 
     def tick(self, tick_num, stage):
-        if self.enemy_type == "DefaultEnemy":
+        if self.enemy.enemy_type == "Passive":
             if tick_num % self.enemy.tickrate == 0:
                 dx = choice([-1, -0.5, 0, 0.5, 1])
                 dy = choice([-1, -0.5, 0, 0.5, 1])
                 self.enemy.move(dx, dy)
-        elif self.enemy_type == "AggressiveEnemy":
+        elif self.enemy.enemy_type == "Aggressive":
             if tick_num % self.enemy.tickrate == 0:
                 players = stage.get_players()
                 if players:

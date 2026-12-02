@@ -70,9 +70,11 @@ class Stage:
                     x, y = spawn_x, spawn_y
                     break
         if type.lower() == 'goblin':
-            self.add_entity(Enemy(self, x, y, 50, 5, name='Goblin', char='G', color='11ff11', enemy_type='AggressiveEnemy', vision_range=20))
+            self.add_entity(Enemy(self, x, y, 50, 5, name='Goblin', char='G', color='11ff11', enemy_type='Aggressive', vision_range=20))
+            return self.entities[-1]
         elif type.lower() == 'skeleton':
-            self.add_entity(Enemy(self, x, y, 30, 10, name='Skeleton', char='S', color='999999', enemy_type='DefaultEnemy'))
+            self.add_entity(Enemy(self, x, y, 30, 10, name='Skeleton', char='S', color='999999', enemy_type='Passive', vision_range=25))
+            return self.entities[-1]
 
     def tick(self, tick_num):
         for entity in self.entities:

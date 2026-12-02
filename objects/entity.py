@@ -27,9 +27,9 @@ class Entity(Base):
         self.fl_y = y
 
     def move(self, dx:float=0, dy:float=0):
-        if not isinstance(self.stage.check_collision(self.x + dx, self.y), self.collisions):
+        if not isinstance(self.stage.check_collision(round(self.x + dx), self.y), self.collisions):
             self.fl_x += dx
-        if not isinstance(self.stage.check_collision(self.x, self.y + dy), self.collisions):
+        if not isinstance(self.stage.check_collision(self.x, round(self.y + dy)), self.collisions):
             self.fl_y += dy
         self.x = round(self.fl_x)
         self.y = round(self.fl_y)

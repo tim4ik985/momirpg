@@ -17,9 +17,9 @@ def main():
     stage.add_wall(5, 5)
     stage.add_wall(3, 8)
 
-    for _ in range(30):
+    for _ in range(15):
         stage.spawn('Goblin')
-    for _ in range(30):
+    for _ in range(10):
         stage.spawn('Skeleton')
 
     tick = 0
