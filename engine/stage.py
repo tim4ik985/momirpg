@@ -2,24 +2,15 @@ from objects.wall import Wall
 from objects.entity import Entity
 from objects.player import Player
 from objects.enemy import Enemy
-from random import randrange
+from random import randrange, choice
 
 class Stage:
     def __init__(self, width, height):
         self.width = width
         self.height = height
         self.entities = []
-        self.walls = self.__generate_walls()
-
-    def __generate_walls(self):
-        walls = []
-        for x in range(self.width):
-            walls.append(Wall(x, 0))
-            walls.append(Wall(x, self.height - 1))
-        for y in range(self.height):
-            walls.append(Wall(0, y))
-            walls.append(Wall(self.width - 1, y))
-        return walls
+        self.walls = []
+        self.tick_count = 0
 
     def add_entity(self, entity):
         if isinstance(entity, Entity) and entity not in self.entities:
@@ -57,28 +48,62 @@ class Stage:
     def get_players(self):
         return [entity for entity in self.entities if isinstance(entity, Player)]
 
-    def spawn(self, type, x=None, y=None):
-        if self.width * self.height == len(self.entities) + len(self.walls) - 4:
+    def spawn(self, type, x=None, y=None, count=1, can_stack=False, entity=None):
+        output = []
+        if count <= 0:
+            return output
+        if x is not None and y is not None and not can_stack:
+            count = 1
+        blocked_types = (Wall,) if can_stack else (Wall, Entity)
+        def create_entity(spawn_x, spawn_y):
+            if type.lower() == 'goblin':
+                return Enemy(
+                    self, spawn_x, spawn_y, 50, 5,
+                    name='Goblin', char='G',
+                    color='11ff11',
+                    enemy_type='Agressive',
+                    vision_range=7
+                )
+            elif type.lower() == 'skeleton':
+                return Enemy(
+                    self, spawn_x, spawn_y, 30, 10,
+                    name='Skeleton', char='S',
+                    color='999999',
+                    enemy_type='Passive',
+                    vision_range=5
+                )
             return None
-        if self.get_object_at(x, y) is not None:
-            return None
-        elif x is None or y is None:
-            while True:
-                spawn_x = x if x is not None else randrange(1, self.width - 1)
-                spawn_y = y if y is not None else randrange(1, self.height - 1)
-                if self.get_object_at(spawn_x, spawn_y) is None:
-                    x, y = spawn_x, spawn_y
-                    break
-        if type.lower() == 'goblin':
-            self.add_entity(Enemy(self, x, y, 50, 5, name='Goblin', char='G', color='11ff11', enemy_type='Aggressive', vision_range=20))
-            return self.entities[-1]
-        elif type.lower() == 'skeleton':
-            self.add_entity(Enemy(self, x, y, 30, 10, name='Skeleton', char='S', color='999999', enemy_type='Passive', vision_range=25))
-            return self.entities[-1]
+        for _ in range(count):
+            positions = []
+            min_x = x if x is not None else 1
+            max_x = x if x is not None else self.width - 2
+            min_y = y if y is not None else 1
+            max_y = y if y is not None else self.height - 2
+            for spawn_x in range(min_x, max_x + 1):
+                for spawn_y in range(min_y, max_y + 1):
+                    obj_at_pos = self.get_object_at(spawn_x, spawn_y)
+                    if not isinstance(obj_at_pos, blocked_types):
+                        positions.append((spawn_x, spawn_y))
+            if not positions:
+                break
+            spawn_x, spawn_y = choice(positions)
+            if entity is not None:
+                obj = entity
+                obj.x = spawn_x
+                obj.y = spawn_y
+                entity = None
+            else:
+                obj = create_entity(spawn_x, spawn_y)
+            if obj is None:
+                break
+            self.add_entity(obj)
+            output.append(obj)
+        return output
 
-    def tick(self, tick_num):
+    def tick(self):
         for entity in self.entities:
             if isinstance(entity, Enemy):
-                entity.tick(tick_num, self)
+                entity.tick(self.tick_count, self)
             else:
-                entity.tick(tick_num)
+                entity.tick(self.tick_count)
+        self.tick_count += 1
